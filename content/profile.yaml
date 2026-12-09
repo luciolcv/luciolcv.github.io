@@ -12,6 +12,40 @@ bio:
   - "He is an Assistant Professor (RTD-A) at the DIMES Department of the University of Calabria, Italy."
   - "Previously, he earned a Ph.D. cum laude in ICT at DIMES with a thesis on Graph Mining and Multimodal Representation Learning for Decentralized Socio-Economic Domains."
   - "He was a visiting researcher at the IT University of Copenhagen, and is a member of the ML, NLP and Network Science team at the AI & Data Science Lab @DIMES."
+
+# Homepage line under the name. Wrap words in **double asterisks** to highlight them.
+tagline: "I work on **machine-generated text detection**, **LLM interpretability** and **representation engineering**."
+
+# The "About me" panel on the homepage rewrites the bio above along a concept.
+# For each concept: the two ends of the slider (from/to), a rewrite for each slider
+# position ("-2", "-1", "1", "2"; position 0 is the bio above), and the detector bar
+# for positions -2..2 (0 = reads as human, 1 = flagged).
+steer:
+  - concept: "formality"
+    from: "casual"
+    to: "formal"
+    detector: [0.41, 0.18, 0.04, 0.16, 0.38]
+    "-2": "Lucio teaches and does research at UniCal's DIMES department in Italy. He got his PhD there (cum laude!) working on graphs and multimodal learning for decentralized social and economic platforms, spent a while visiting ITU Copenhagen, and now hangs out with the ML, NLP & Network Science crew at the AI & Data Science Lab."
+    "-1": "Lucio is an Assistant Professor at DIMES, University of Calabria. He did his Ph.D. there, cum laude, on graph mining and multimodal representation learning for decentralized socio-economic domains, visited the IT University of Copenhagen, and is part of the ML, NLP and Network Science team at the AI & Data Science Lab."
+    "1": "Dr. La Cava holds the position of Assistant Professor (RTD-A) within the DIMES Department of the University of Calabria, Italy. He obtained his Ph.D. in ICT cum laude at the same department, with a dissertation on Graph Mining and Multimodal Representation Learning for Decentralized Socio-Economic Domains. He has served as a visiting researcher at the IT University of Copenhagen and is a member of the ML, NLP and Network Science team of the AI & Data Science Lab at DIMES."
+    "2": "Dr. Lucio La Cava is presently appointed Assistant Professor (RTD-A) at the DIMES Department of the University of Calabria, Italy. He was awarded the degree of Doctor of Philosophy in ICT, cum laude, by the same Department, upon defence of a dissertation on Graph Mining and Multimodal Representation Learning for Decentralized Socio-Economic Domains. He has held a visiting research appointment at the IT University of Copenhagen and is a member of the ML, NLP and Network Science team of the AI & Data Science Lab at DIMES."
+  - concept: "enthusiasm"
+    from: "calm"
+    to: "hyped"
+    detector: [0.22, 0.09, 0.04, 0.35, 0.87]
+    "-2": "Assistant Professor (RTD-A), DIMES, University of Calabria. Ph.D. in ICT, cum laude, DIMES. Thesis: graph mining and multimodal representation learning for decentralized socio-economic domains. Former visiting researcher, IT University of Copenhagen. Member, ML, NLP and Network Science team, AI & Data Science Lab, DIMES."
+    "-1": "He is an Assistant Professor (RTD-A) at DIMES, University of Calabria. He earned a Ph.D. cum laude in ICT at DIMES, with a thesis on graph mining and multimodal representation learning for decentralized socio-economic domains. He was a visiting researcher at the IT University of Copenhagen and is a member of the ML, NLP and Network Science team at the AI & Data Science Lab."
+    "1": "Good news: he is an Assistant Professor (RTD-A) at the DIMES Department of the University of Calabria, Italy! Before that, he earned a Ph.D. cum laude in ICT at DIMES, with a thesis on Graph Mining and Multimodal Representation Learning for Decentralized Socio-Economic Domains. He was a visiting researcher at the IT University of Copenhagen, and is a proud member of the ML, NLP and Network Science team at the AI & Data Science Lab @DIMES!"
+    "2": "🚀 Huge: he's an Assistant Professor (RTD-A) at DIMES, University of Calabria! 🇮🇹 Before that? A Ph.D. (cum laude!!) in ICT, with a thesis on Graph Mining and Multimodal Representation Learning for Decentralized Socio-Economic Domains 🤯 Plus a visiting stint at the IT University of Copenhagen 🇩🇰 and a seat on the ML, NLP & Network Science team at the AI & Data Science Lab @DIMES. Let's go! ✨"
+  - concept: "audience"
+    from: "expert"
+    to: "ELI5"
+    detector: [0.46, 0.21, 0.04, 0.27, 0.55]
+    "-2": "Asst. Prof. (RTD-A), DIMES-UniCal. Zero-shot MGT detection, residual-stream probing, contrastive steering directions as a control surface for LLM behaviour. PhD (ICT, cum laude): graph mining + multimodal representation learning for decentralized socio-economic domains. Visiting @ ITU Copenhagen. ML/NLP/NetSci team, AI & Data Science Lab."
+    "-1": "Assistant Professor (RTD-A) at DIMES, University of Calabria, working on machine-generated text detection, LLM interpretability and representation engineering. Ph.D. cum laude in ICT on graph mining and multimodal representation learning for decentralized socio-economic domains; visiting researcher at ITU Copenhagen; member of the ML, NLP and Network Science team at the AI & Data Science Lab."
+    "1": "Lucio is an Assistant Professor at the University of Calabria, Italy, where he researches large language models: how to tell when a text was written by one, what happens inside these models, and how to steer their behaviour. He holds a Ph.D. (cum laude) on learning from graphs and multimodal data in decentralized online platforms, and was a visiting researcher at the IT University of Copenhagen."
+    "2": "Lucio is a teacher and scientist at a university in the south of Italy. He studies computer programs that can read and write, like chatbots: how to tell when a text was written by one, what goes on inside them, and how to gently nudge them to behave differently. To become a Doctor, he studied how people connect and trade online, and he also spent time working with researchers in Copenhagen."
+
 research:
   - title: "Machine-generated text detection"
     description: "Stylometric, statistical, and representation-level forensics for synthetic text in the wild."

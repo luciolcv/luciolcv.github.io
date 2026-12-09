@@ -1,7 +1,7 @@
 // Deploy build: copies the site to _site/ and bakes the YAML content into each page's HTML,
 // so search engines and link previews that don't run JavaScript still see it. It runs the
-// real render code (js/*.js) against a stub `document` that records innerHTML writes; the
-// interactive setup is stubbed out. In the browser the page JS re-renders the same markup.
+// real render code (js/*.js, via bootPage(false): render only, no interactions) against a stub
+// `document` that records innerHTML writes. In the browser the page JS re-renders the same markup.
 // CI runs this on every push (.github/workflows/deploy.yml). Preview the result locally:
 //   node build.mjs && python3 -m http.server 8000 -d _site
 import fs from 'node:fs';
@@ -28,23 +28,16 @@ for (const file of fs.readdirSync('.').filter(f => f.endsWith('.html'))) {
   let src = read(file);
   const page = src.match(/<body data-page="(\w+)"/)[1];
   const html = {};   // element id → innerHTML the render code wrote
-  const el = id => ({
-    set innerHTML(h){ html[id] = h; }, set textContent(t){ html[id] = t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); },
-    value: 'all',   // the publications year <select>'s default option
-    querySelector: () => null, addEventListener(){}, add(){},
-  });
   const ctx = vm.createContext({
-    console, read, URLSearchParams, Option: class {}, location: { search: '', pathname: '', hash: '' }, history: { replaceState(){} },
-    document: { body: { dataset: { page } }, lastModified: new Date(), getElementById: el, addEventListener(){} },
+    console, read,
+    document: { body: { dataset: { page } }, lastModified: new Date(), addEventListener(){}, getElementById: id => ({ set innerHTML(h){ html[id] = h; } }) },
   });
-  for (const f of ['js/vendor/js-yaml.min.js', 'js/components.js', 'js/streaming-bio.js', 'js/pages.js']) vm.runInContext(read(f), ctx);
+  for (const f of ['js/vendor/js-yaml.min.js', 'js/components.js', 'js/pages.js']) vm.runInContext(read(f), ctx);
   vm.runInContext(`
     loadContent = async names => Object.fromEntries(names.map(n => [n, jsyaml.load(read('content/' + n + '.yaml'))]));
     showLoadError = err => { throw err; };
-    startStreamingBio = (el, bio) => { el.innerHTML = bioHTML(bio); };
-    mountBackdrop = setupThemeToggle = setupMobileNav = mountChrome = setupPubActions = revealObserve = trackActiveSection = () => {};
   `, ctx);
-  await vm.runInContext('bootPage()', ctx);
+  await vm.runInContext('bootPage(false)', ctx);
 
   // Replace each recorded element's contents (empty, or a short fallback with no nested same-name tag).
   for (const [id, inner] of Object.entries(html)) {

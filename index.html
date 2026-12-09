@@ -6,7 +6,7 @@
 <title>Lucio La Cava — NLP Researcher</title>
 <meta name="description" content="Lucio La Cava, Ph.D. — Assistant Professor at DIMES, University of Calabria. NLP, machine-generated text detection, LLM interpretability, representation engineering.">
 <link rel="canonical" href="https://luciolacava.me/">
-<meta name="theme-color" content="#0d0f18">
+<meta name="theme-color" content="#f5f4f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lucio La Cava — NLP Researcher">
 <meta property="og:description" content="Lucio La Cava, Ph.D. — Assistant Professor at DIMES, University of Calabria. NLP, machine-generated text detection, LLM interpretability, representation engineering.">
@@ -14,9 +14,9 @@
 <meta property="og:image" content="https://luciolacava.me/assets/img/og.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
-<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://cloud.umami.is">
-<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="content/profile.yaml" as="fetch" crossorigin>
 <link rel="preload" href="content/news.yaml" as="fetch" crossorigin>
 <link rel="preload" href="content/publications.yaml" as="fetch" crossorigin>
@@ -25,114 +25,73 @@
 <script defer src="js/vendor/js-yaml.min.js"></script>
 </head>
 <body data-page="home">
-  <div id="backdrop"></div>
-  <header id="site-header" class="ll-header"></header>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Sections"><a class="mark" href="#top" aria-label="Back to top"><i></i></a>
+  <div class="track"><span class="fill"></span><div id="ticks"></div></div></nav>
+<header class="top" id="site-header"></header>
 
-  <main id="main">
-    <!-- ── HERO ── -->
-    <!-- Hero text below is the no-JS / crawler fallback; mountHero() overwrites it from
-         content/profile.yaml at runtime, so profile.yaml is the single source of truth. -->
-    <section id="hero" class="ll-section">
-      <div class="ll-eyebrow" id="hero-eyebrow"><span class="ll-dot-pulse"></span> Assistant Professor · UniCal DIMES</div>
-
-      <div class="ll-hero-name-row">
-        <div class="ll-avatar"><img id="hero-avatar" src="assets/img/prof_pic.webp" alt="Lucio La Cava" width="120" height="120" decoding="async" fetchpriority="high"></div>
-        <h1 class="ll-name" id="hero-name">Lucio La&nbsp;Cava.</h1>
-      </div>
-
-      <div class="ll-meta" id="hero-meta">
-        <span class="ll-dim">Ph.D.</span>
-        <span class="ll-sep">·</span>
-        <span>DIMES Department, University of Calabria 🇮🇹</span>
-        <span class="ll-sep">·</span>
-        <span>ORCID <span class="ll-dim">0000-0003-3324-0580</span></span>
-      </div>
-
-      <div id="hero-icons" class="ll-icon-strip"></div>
-
-      <div id="streaming-bio" class="ll-bio"></div>
-    </section>
-
-    <!-- ── RESEARCH ── -->
-    <section id="research" class="ll-section">
-      <div class="ll-section-head">
-        <div class="ll-section-head-l">
-          <div class="ll-section-num">01 / 04</div>
-          <div>
-            <div class="ll-section-eyebrow">Research</div>
-            <h2 class="ll-section-title">Research <span class="ll-accent">interests.</span></h2>
-          </div>
+<main id="main">
+  <section class="hero" id="top" data-l="L0 · embed"><div class="wrap">
+    <div>
+      <p class="role" id="role"></p>
+      <div class="identity" id="identity"></div>
+      <p class="tagline" id="tagline"></p>
+      <div class="cta" id="cta"></div>
+    </div>
+    <div class="console box">
+      <div class="c-head"><div><h2>About me</h2><span class="k">pick a concept, move the slider</span></div><span class="formula">h ← h + α·v</span></div>
+      <div class="c-body">
+        <div class="ctl">
+          <span class="k" id="seg-label">concept v</span><div class="seg" id="seg" role="radiogroup" aria-labelledby="seg-label"></div>
+          <label class="k" for="alpha">strength α</label>
+          <div class="slider"><span id="neg"></span>
+            <div class="range"><input type="range" id="alpha" min="-2" max="2" step="1" value="0"><div class="scale" aria-hidden="true"><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span></div></div>
+            <span id="pos"></span></div>
         </div>
+        <div class="bio" id="bio" aria-live="polite"></div>
       </div>
-      <div id="research-cards" class="ll-research-grid"></div>
-    </section>
-
-    <!-- ── NEWS ── -->
-    <section id="news" class="ll-section">
-      <div class="ll-section-head">
-        <div class="ll-section-head-l">
-          <div class="ll-section-num">02 / 04</div>
-          <div>
-            <div class="ll-section-eyebrow">Updates</div>
-            <h2 class="ll-section-title">Latest <span class="ll-accent">news.</span></h2>
-          </div>
-        </div>
-        <a class="ll-link ll-dim" href="news.html">View all →</a>
+      <div class="readouts">
+        <div><span class="k">activations along v · α = <span id="aval">0</span></span><div class="acts" id="acts" aria-hidden="true"></div></div>
+        <div><span class="k">MGT detector</span><div class="gauge" id="gauge" aria-hidden="true"></div><p id="verdict"></p></div>
       </div>
-      <div id="news-container"></div>
-    </section>
+    </div>
+  </div></section>
 
-    <!-- ── PUBLICATIONS ── -->
-    <section id="pubs" class="ll-section">
-      <div class="ll-section-head">
-        <div class="ll-section-head-l">
-          <div class="ll-section-num">03 / 04</div>
-          <div>
-            <div class="ll-section-eyebrow">Recent work</div>
-            <h2 class="ll-section-title">Selected <span class="ll-accent">publications.</span></h2>
-          </div>
-        </div>
-        <div class="ll-section-actions">
-          <a class="ll-chip" target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=9DI3nP4AAAAJ">Google Scholar ↗</a>
-          <a class="ll-chip" href="publications.html">Full list →</a>
-        </div>
-      </div>
-      <div id="publications-container"></div>
-    </section>
+  <section class="sec band" id="research" data-l="L1 · features"><div class="wrap">
+    <header class="sh"><span class="idx">01</span>
+      <div><p class="eyebrow"><span class="lyr">L1 · features</span><span class="blk"><b>LN</b> → <b>MLP</b> → <b>⊕</b></span></p><h2>What I work on</h2></div><span></span></header>
+    <div class="tiles" id="tiles"></div>
+  </div></section>
 
-    <!-- ── CONTACT ── -->
-    <section id="contact" class="ll-section">
-      <div class="ll-section-head">
-        <div class="ll-section-head-l">
-          <div class="ll-section-num">04 / 04</div>
-          <div>
-            <div class="ll-section-eyebrow">Contact</div>
-            <h2 class="ll-section-title">Let's <span class="ll-accent">connect.</span></h2>
-          </div>
-        </div>
-      </div>
+  <section class="sec" id="pubs" data-l="L2 · attend"><div class="wrap">
+    <header class="sh"><span class="idx">02</span>
+      <div><p class="eyebrow"><span class="lyr">L2 · attend</span><span class="blk"><b>QKᵀ</b> → softmax → <b>V</b></span></p><h2>Selected publications</h2></div>
+      <p class="meta"><a class="more" href="publications.html">All publications →</a></p></header>
+    <div class="pgrid">
+      <div class="pside"><span class="k">browse by topic</span><div class="topics" id="topics"></div><a class="more" href="publications.html">All topics →</a></div>
+      <div class="rows" id="papers"></div>
+    </div>
+  </div></section>
 
-      <div class="ll-contact">
-        <div class="ll-contact-glow"></div>
-        <div>
-          <div class="ll-contact-title">Open to <span class="ll-accent">collaboration</span>,<br><span class="ll-dim"> and good conversation.</span></div>
-          <a id="contact-email" class="ll-cta-primary ll-contact-cta" href="mailto:lucio.lacava@dimes.unical.it">
-            <span class="ll-contact-email-text">lucio.lacava@dimes.unical.it</span>
-            <span>↗</span>
-          </a>
-        </div>
-        <div>
-          <div class="ll-contact-aside-label">Find me elsewhere</div>
-          <div id="social-chips" class="ll-contact-socials"></div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <section class="sec" id="news" data-l="L3 · log"><div class="wrap">
+    <header class="sh"><span class="idx">03</span>
+      <div><p class="eyebrow"><span class="lyr">L3 · training log</span><span class="blk">step → <b>loss ↓</b></span></p><h2>Latest news</h2></div>
+      <p class="meta"><a class="more" href="news.html">All news →</a></p></header>
+    <div class="newshome"><article class="feat" id="feat"></article><ul class="log" id="news-list"></ul></div>
+  </div></section>
 
-  <footer id="site-footer" class="ll-footer"></footer>
+  <section class="sec" id="contact" data-l="L4 · output"><div class="wrap">
+    <header class="sh"><span class="idx">04</span>
+      <div><p class="eyebrow"><span class="lyr">L4 · output</span><span class="blk"><b>Unembed</b> → softmax</span></p><h2>Next token: you</h2></div><span></span></header>
+    <div class="contact box">
+      <div class="c-l"><p class="c-title">Open to collaboration, and good conversation.</p><div id="email"></div><div class="cta" id="contact-cta"></div></div>
+      <div class="c-r"><span class="k">P(next action | visitor)</span><div class="dist" id="dist"></div></div>
+    </div>
+  </div></section>
+</main>
+<footer class="foot" id="site-footer"></footer>
 
-  <script src="js/components.js"></script>
-  <script src="js/streaming-bio.js"></script>
-  <script src="js/pages.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>

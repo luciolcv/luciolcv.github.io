@@ -6,7 +6,7 @@
 <title>Talks & Service — Lucio La Cava</title>
 <meta name="description" content="Invited talks, tutorials, courses, and academic service by Lucio La Cava in NLP, large language models, and social media research.">
 <link rel="canonical" href="https://luciolacava.me/talks.html">
-<meta name="theme-color" content="#0d0f18">
+<meta name="theme-color" content="#f5f4f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talks & Service — Lucio La Cava">
 <meta property="og:description" content="Invited talks, tutorials, courses, and academic service by Lucio La Cava in NLP, large language models, and social media research.">
@@ -14,9 +14,9 @@
 <meta property="og:image" content="https://luciolacava.me/assets/img/og.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
-<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://cloud.umami.is">
-<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="content/profile.yaml" as="fetch" crossorigin>
 <link rel="preload" href="content/talks.yaml" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -24,27 +24,17 @@
 <script defer src="js/vendor/js-yaml.min.js"></script>
 </head>
 <body data-page="talks">
-  <div id="backdrop"></div>
-  <header id="site-header" class="ll-header"></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="site-header"></header>
+<main id="main"><div class="wrap list-page">
+    <div class="page-head"><header class="sh page">
+      <div><p class="eyebrow"><a href="index.html">Home</a> / Talks</p><h1>Talks &amp; service</h1></div>
+      <p class="meta">Invited talks, tutorials, courses and academic service</p></header></div>
+    <div id="talks"></div>
+</div></main>
+<footer class="foot" id="site-footer"></footer>
 
-  <main id="main">
-    <section class="ll-section">
-      <div class="ll-section-head">
-        <div class="ll-section-head-l">
-          <div>
-            <div class="ll-section-eyebrow">Engagements</div>
-            <h1 class="ll-section-title">Talks &amp; <span class="ll-accent">service.</span></h1>
-          </div>
-        </div>
-        <a class="ll-link ll-dim" href="index.html">← Home</a>
-      </div>
-      <div id="talks-container"></div>
-    </section>
-  </main>
-
-  <footer id="site-footer" class="ll-footer"></footer>
-
-  <script src="js/components.js"></script>
-  <script src="js/pages.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>
